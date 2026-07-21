@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IEEE CUC — Student Branch</title>
+  <link rel="icon" type="image/png" href="images/branch-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-red: #BC2D29;
+      --brand-red-dark: #8B221F;
+      --brand-coral: #DE5533;
+      --brand-orange: #FFA103;
+      --brand-cream: #F5EACE;
+      --stone-50: #fafaf9;
+      --stone-100: #f5f5f4;
+      --stone-200: #e7e5e4;
+      --stone-300: #d6d3d1;
+      --stone-400: #a8a29e;
+      --stone-500: #78716c;
+      --stone-600: #57534e;
+      --stone-700: #44403c;
+      --stone-800: #292524;
+      --stone-900: #1c1917;
+      --stone-950: #0c0a09;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--stone-900);
+      background: #fff;
+    }
+    .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px) { .container { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .container { padding: 0 2rem; } }
+
+    /* Navbar */
+    .navbar {
+      position: relative;
+      display: flex;
+      height: 4.5rem;
+      width: 100%;
+      align-items: stretch;
+      border-bottom: 1px solid var(--stone-200);
+      background: #fff;
+      box-shadow: 0 2px 16px -6px rgba(0,0,0,0.15);
+    }
+    .navbar-logo {
+      display: flex;
+      flex-shrink: 0;
+      cursor: pointer;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 1rem;
+    }
+    @media (min-width: 640px) { .navbar-logo { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .navbar-logo { padding: 0 2rem; } }
+    .navbar-logo img {
+      height: 2.75rem;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+    .navbar-wordmark {
+      display: none;
+      border-left: 1px solid var(--stone-200);
+      padding-left: 0.75rem;
+      text-align: left;
+      line-height: 1;
+    }
+    @media (min-width: 768px) { .navbar-wordmark { display: block; } }
+    .navbar-wordmark-title {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--brand-red-dark);
+      letter-spacing: -0.025em;
+    }
+    .navbar-wordmark-subtitle {
+      display: block;
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--stone-500);
+      margin-top: 0.25rem;
+    }
+    .navbar-nav {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0 0.75rem;
+    }
+    @media (min-width: 640px) { .navbar-nav { padding: 0 1.25rem; } }
+    .navbar-links {
+      display: none;
+      flex: 1;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    @media (min-width: 1024px) { .navbar-links { display: flex; } }
+    .navbar-link {
+      position: relative;
+      white-space: nowrap;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--stone-500);
+      transition: color 0.15s;
+    }
+    @media (min-width: 1280px) { .navbar-link { padding: 0.25rem 0.625rem; font-size: 0.8125rem; } }
+    .navbar-link:hover { color: var(--stone-950); }
+    .navbar-link.active { color: var(--stone-950); font-weight: 600; }
+    .navbar-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -0.25rem;
+      left: 0.5rem;
+      right: 0.5rem;
+      height: 0.125rem;
+      border-radius: 9999px;
+      background: var(--brand-red);
+    }
+    .navbar-separator {
+      width: 1px;
+      height: 0.75rem;
+      margin: 0 0.125rem;
+      background: var(--stone-200);
+    }
+    .navbar-cta {
+      display: none;
+      height: 2.25rem;
+      align-items: center;
+      border-radius: 0.375rem;
+      background: var(--brand-red);
+      padding: 0 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      transition: background 0.15s;
+    }
+    @media (min-width: 1024px) { .navbar-cta { display: inline-flex; } }
+    .navbar-cta:hover { background: var(--brand-red-dark); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: min(100vh, 900px);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      color: #fff;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.05);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(12,10,9,0.88) 0%, rgba(28,25,23,0.72) 42%, rgba(28,25,23,0.5) 68%, rgba(12,10,9,0.3) 100%);
+    }
+    .hero-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 8rem;
+      background: linear-gradient(to top, #fff, transparent);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 9rem 1rem 4rem;
+    }
+    @media (min-width: 640px) { .hero-content { padding: 11rem 1.5rem 6rem; } }
+    @media (min-width: 1024px) { .hero-content { padding: 11rem 2rem 6rem; } }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: flex-end;
+    }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: repeat(12, 1fr); } }
+    .hero-text { grid-column: span 1; }
+    @media (min-width: 1024px) { .hero-text { grid-column: span 7; } }
+    .hero-eyebrow {
+      color: var(--brand-orange);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.25rem, 8vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      min-height: 1.1em;
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2.5rem;
+      max-width: 36rem;
+      line-height: 1.6;
+      border-left: 4px solid var(--brand-orange);
+      padding-left: 1.25rem;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) { .hero-buttons { flex-direction: row; } }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 3rem;
+      padding: 0 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 0.375rem;
+      transition: all 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--brand-red);
+      color: #fff;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover { background: var(--brand-red-dark); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(4px);
+      color: #fff;
+    }
+    .btn-outline:hover { background: #fff; color: var(--stone-900); }
+    .hero-video { grid-column: span 1; }
+    @media (min-width: 1024px) { .hero-video { grid-column: span 5; } }
+    .hero-video-wrapper {
+      position: relative;
+      max-width: 24rem;
+      margin: 0 auto;
+    }
+    @media (min-width: 1024px) { .hero-video-wrapper { margin-left: auto; } }
+    .hero-video-glow {
+      position: absolute;
+      inset: -0.5rem;
+      border-radius: 0.75rem;
+      background: rgba(255,255,255,0.1);
+      filter: blur(4px);
+    }
+    .hero-video-card {
+      position: relative;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    }
+    .hero-video-card video {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      background: var(--stone-900);
+    }
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12,10,9,0.85), rgba(12,10,9,0.2), transparent);
+      pointer-events: none;
+    }
+    .hero-video-caption {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      pointer-events: none;
+    }
+    .hero-video-caption-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+    .hero-video-caption-subtitle {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.875rem;
+    }
+
+    /* Sections */
+    section { padding: 5rem 0; }
+    @media (min-width: 768px) { section { padding: 6rem 0; } }
+    .section-heading {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-heading-label {
+      color: var(--brand-orange);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+    .section-heading-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.875rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--stone-900);
+      line-height: 1.2;
+    }
+
+    /* Campus Showcase */
+    .campus { background: #fff; }
+    .campus-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) { .campus-grid { grid-template-columns: repeat(12, 1fr); gap: 4rem; } }
+    .campus-text { order: 2; }
+    @media (min-width: 1024px) { .campus-text { order: 1; grid-column: span 5; } }
+    .campus-image { order: 1; position: relative; }
+    @media (min-width: 1024px) { .campus-image { order: 2; grid-column: span 7; } }
+    .campus-image-frame {
+      position: absolute;
+      inset: -0.75rem;
+      border-radius: 1rem;
+      background: var(--stone-200);
+      transform: rotate(-2deg);
+      opacity: 0.9;
+    }
+    .campus-image-card {
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      transform: rotate(1deg);
+      transition: transform 0.5s;
+    }
+    .campus-image-card:hover { transform: rotate(0deg); }
+    .campus-image-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+    .campus-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12,10,9,0.5), transparent, transparent);
+    }
+    .campus-image-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+    }
+    .campus-image-caption-title {
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.025em;
+    }
+    .campus-image-caption-subtitle {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+    .campus-description {
+      margin-top: 2rem;
+      color: var(--stone-600);
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+    .campus-address {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      color: var(--stone-600);
+    }
+    .campus-address-icon {
+      color: var(--brand-red);
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+    .campus-address-text { font-size: 0.875rem; line-height: 1.5; }
+    .campus-address-text strong { color: var(--brand-red); font-weight: 500; }
+    .campus-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      color: var(--brand-red);
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .campus-link:hover { color: var(--brand-red-dark); }
+
+    /* Chapters Grid */
+    .chapters { background: var(--stone-50); }
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    @media (min-width: 640px) { .chapters-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .chapters-grid { grid-template-columns: repeat(4, 1fr); } }
+    .chapter-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #fff;
+      border: 1px solid var(--stone-200);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .chapter-card:hover {
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      border-color: var(--stone-300);
+    }
+    .chapter-card-image {
+      position: relative;
+      height: 10rem;
+      overflow: hidden;
+    }
+    .chapter-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .chapter-card-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(12,10,9,0.82);
+      color: #fff;
+      font-size: 0.5625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      padding: 0.25rem 0.625rem;
+    }
+    .chapter-card-body {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .chapter-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--stone-900);
+      line-height: 1.4;
+      margin-bottom: 0.5rem;
+    }
+    .chapter-card-description {
+      color: var(--stone-600);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+    .chapter-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      color: var(--brand-red);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    /* CTA Section */
+    .cta {
+      position: relative;
+      padding: 5rem 0;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { .cta { padding: 6rem 0; } }
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12,10,9,0.85);
+    }
+    .cta-content {
+      position: relative;
+      z-index: 10;
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+      text-align: center;
+      color: #fff;
+    }
+    .cta-eyebrow {
+      color: var(--brand-orange);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+    .cta-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.875rem, 6vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+    .cta-subtitle {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2.5rem;
+      max-width: 42rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 3rem;
+      padding: 0 2.5rem;
+      background: #fff;
+      color: var(--brand-red);
+      font-weight: 600;
+      border-radius: 0.375rem;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+      transition: background 0.15s;
+    }
+    .cta-button:hover { background: var(--brand-cream); }
+
+    /* Footer */
+    .footer {
+      background: #fff;
+    }
+    .footer-accent {
+      height: 0.125rem;
+      width: 100%;
+      background: var(--brand-red);
+    }
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    @media (min-width: 640px) { .footer-content { padding: 1rem 1.5rem; } }
+    @media (min-width: 1024px) { .footer-content { padding: 1rem 2rem; } }
+    .footer-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.6875rem;
+      color: var(--stone-500);
+    }
+    @media (min-width: 768px) {
+      .footer-grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 0.375rem;
+      min-width: 0;
+    }
+    .footer-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+    .footer-contact-item svg {
+      color: var(--stone-400);
+      flex-shrink: 0;
+    }
+    .footer-contact-item a:hover { color: var(--stone-900); }
+    .footer-separator {
+      display: none;
+      color: var(--stone-300);
+    }
+    @media (min-width: 640px) { .footer-separator { display: inline; } }
+    .footer-social {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+    @media (min-width: 768px) { .footer-social { justify-content: flex-end; } }
+    .footer-social-icons {
+      display: flex;
+      gap: 0.25rem;
+    }
+    .footer-social-icon {
+      padding: 0.375rem;
+      border-radius: 0.25rem;
+      color: var(--stone-400);
+      transition: color 0.15s;
+    }
+    .footer-social-icon:hover { color: var(--stone-900); }
+    .footer-copyright {
+      font-family: monospace;
+      font-size: 0.625rem;
+      color: var(--stone-400);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-logo" aria-label="Ir al inicio">
+      <img src="images/branch-logo.png" alt="Logo IEEE CUC">
+      <div class="navbar-wordmark">
+        <span class="navbar-wordmark-title font-display">IEEE CUC</span>
+        <span class="navbar-wordmark-subtitle">Student Branch</span>
+      </div>
+    </a>
+    <div class="navbar-nav">
+      <div class="navbar-links">
+        <a href="index.html" class="navbar-link active">Inicio</a>
+        <span class="navbar-separator"></span>
+        <a href="quienes-somos.html" class="navbar-link">Quiénes Somos</a>
+        <span class="navbar-separator"></span>
+        <a href="junta-directiva.html" class="navbar-link">Junta</a>
+        <span class="navbar-separator"></span>
+        <a href="capitulos.html" class="navbar-link">Capítulos</a>
+        <span class="navbar-separator"></span>
+        <a href="eventos.html" class="navbar-link">Eventos</a>
+        <span class="navbar-separator"></span>
+        <a href="proyectos.html" class="navbar-link">Proyectos</a>
+        <span class="navbar-separator"></span>
+        <a href="membresia.html" class="navbar-link">Membresía</a>
+        <span class="navbar-separator"></span>
+        <a href="contacto.html" class="navbar-link">Contacto</a>
+      </div>
+      <a href="membresia.html" class="navbar-cta">Únete</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="images/campus/campus-nocturno.png" alt="Campus Universidad de la Costa de noche" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-content">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Rama Estudiantil · Universidad de la Costa</p>
+          <h1 class="hero-title font-display">Innovación, Tecnología, Liderazgo, IEEE CUC</h1>
+          <p class="hero-subtitle">Conectamos ingeniería, innovación y comunidad en el mismo campus donde estudias cada día.</p>
+          <div class="hero-buttons">
+            <a href="membresia.html" class="btn btn-primary">Únete a nosotros</a>
+            <a href="quienes-somos.html" class="btn btn-outline">Conoce más</a>
+          </div>
+        </div>
+        <div class="hero-video">
+          <div class="hero-video-wrapper">
+            <div class="hero-video-glow"></div>
+            <div class="hero-video-card">
+              <video muted loop playsinline preload="metadata" poster="images/campus/entrada-principal.png" aria-label="Entrada Universidad de la Costa">
+                <source src="" type="video/mp4">
+              </video>
+              <div class="hero-video-overlay"></div>
+              <div class="hero-video-caption">
+                <p class="hero-video-caption-title font-display">IEEE CUC</p>
+                <p class="hero-video-caption-subtitle">Ingeniería con propósito en Barranquilla</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Showcase -->
+  <section class="campus">
+    <div class="container">
+      <div class="campus-grid">
+        <div class="campus-text">
+          <div class="section-heading" style="text-align: left;">
+            <p class="section-heading-label">Nuestro campus</p>
+            <h2 class="section-heading-title">Desde el corazón de la CUC</h2>
+          </div>
+          <p class="campus-description">Somos la rama estudiantil IEEE en tu universidad. Aquí conectamos ingeniería, innovación y comunidad — en el mismo campus donde estudias cada día.</p>
+          <div class="campus-address">
+            <svg class="campus-address-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div class="campus-address-text">
+              Cl. 58 #55-66, Barranquilla, Atlántico<br>
+              <strong>Universidad de la Costa</strong>
+            </div>
+          </div>
+          <a href="quienes-somos.html" class="campus-link">
+            Conoce nuestra historia
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="campus-image">
+          <div class="campus-image-frame"></div>
+          <div class="campus-image-card">
+            <img src="images/campus/entrada-principal.png" alt="Entrada principal Universidad de la Costa">
+            <div class="campus-image-overlay"></div>
+            <div class="campus-image-caption">
+              <p class="campus-image-caption-title font-display">UNIVERSIDAD DE LA COSTA</p>
+              <p class="campus-image-caption-subtitle">Donde nace IEEE CUC</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapters Grid -->
+  <section class="chapters">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-heading-label">Capítulos técnicos</p>
+        <h2 class="section-heading-title font-display">Especialízate en tu área</h2>
+      </div>
+      <div class="chapters-grid">
+        <a href="capitulos.html#ras" class="chapter-card">
+          <div class="chapter-card-image">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="RAS">
+            <span class="chapter-card-badge">RAS</span>
+          </div>
+          <div class="chapter-card-body">
+            <h3 class="chapter-card-title font-display">Robotics and Automation Society</h3>
+            <p class="chapter-card-description">Automatización, robótica y sistemas de control.</p>
+            <span class="chapter-card-link">
+              Ver más
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+        <a href="capitulos.html#cis" class="chapter-card">
+          <div class="chapter-card-image">
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80" alt="CIS">
+            <span class="chapter-card-badge">CIS</span>
+          </div>
+          <div class="chapter-card-body">
+            <h3 class="chapter-card-title font-display">Computer Society</h3>
+            <p class="chapter-card-description">Ciencias de la computación, software e IA.</p>
+            <span class="chapter-card-link">
+              Ver más
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+        <a href="capitulos.html#npss" class="chapter-card">
+          <div class="chapter-card-image">
+            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80" alt="NPSS">
+            <span class="chapter-card-badge">NPSS</span>
+          </div>
+          <div class="chapter-card-body">
+            <h3 class="chapter-card-title font-display">Nuclear and Plasma Sciences Society</h3>
+            <p class="chapter-card-description">Energía nuclear, física de plasmas y aceleradores.</p>
+            <span class="chapter-card-link">
+              Ver más
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+        <a href="capitulos.html#wie" class="chapter-card">
+          <div class="chapter-card-image">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="WIE">
+            <span class="chapter-card-badge">WIE</span>
+          </div>
+          <div class="chapter-card-body">
+            <h3 class="chapter-card-title font-display">Women in Engineering</h3>
+            <p class="chapter-card-description">Mujeres en ingeniería, liderazgo y equidad.</p>
+            <span class="chapter-card-link">
+              Ver más
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <img src="images/campus/campus-nocturno.png" alt="" class="cta-bg" aria-hidden>
+    <div class="cta-overlay"></div>
+    <div class="cta-content">
+      <p class="cta-eyebrow">Comunidad IEEE</p>
+      <h2 class="cta-title font-display">¿Listo para ser parte del cambio?</h2>
+      <p class="cta-subtitle">Únete a más de 150 estudiantes que ya forman parte de IEEE CUC</p>
+      <a href="membresia.html" class="cta-button">Únete al IEEE CUC</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-accent"></div>
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-contact">
+          <span class="footer-contact-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Cl. 58 #55-66, Barranquilla</span>
+          </span>
+          <span class="footer-separator">·</span>
+          <span class="footer-contact-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+57 605 3853400</span>
+          </span>
+          <span class="footer-separator">·</span>
+          <span class="footer-contact-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a href="mailto:ieee@cuc.edu.co">ieee@cuc.edu.co</a>
+          </span>
+        </div>
+        <div class="footer-social">
+          <div class="footer-social-icons">
+            <a href="#" class="footer-social-icon" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="#" class="footer-social-icon" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="footer-social-icon" aria-label="Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+            <a href="#" class="footer-social-icon" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="footer-social-icon" aria-label="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+          </div>
+          <p class="footer-copyright">© 2026 IEEE CUC</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventos — IEEE CUC</title>
+  <link rel="icon" type="image/png" href="images/branch-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-red: #BC2D29;
+      --brand-red-dark: #8B221F;
+      --brand-coral: #DE5533;
+      --brand-orange: #FFA103;
+      --brand-cream: #F5EACE;
+      --stone-50: #fafaf9;
+      --stone-100: #f5f5f4;
+      --stone-200: #e7e5e4;
+      --stone-300: #d6d3d1;
+      --stone-400: #a8a29e;
+      --stone-500: #78716c;
+      --stone-600: #57534e;
+      --stone-700: #44403c;
+      --stone-800: #292524;
+      --stone-900: #1c1917;
+      --stone-950: #0c0a09;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--stone-900);
+      background: #fff;
+    }
+    .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px) { .container { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .container { padding: 0 2rem; } }
+
+    /* Navbar */
+    .navbar {
+      position: relative;
+      display: flex;
+      height: 4.5rem;
+      width: 100%;
+      align-items: stretch;
+      border-bottom: 1px solid var(--stone-200);
+      background: #fff;
+      box-shadow: 0 2px 16px -6px rgba(0,0,0,0.15);
+    }
+    .navbar-logo {
+      display: flex;
+      flex-shrink: 0;
+      cursor: pointer;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 1rem;
+    }
+    @media (min-width: 640px) { .navbar-logo { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .navbar-logo { padding: 0 2rem; } }
+    .navbar-logo img {
+      height: 2.75rem;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+    .navbar-wordmark {
+      display: none;
+      border-left: 1px solid var(--stone-200);
+      padding-left: 0.75rem;
+      text-align: left;
+      line-height: 1;
+    }
+    @media (min-width: 768px) { .navbar-wordmark { display: block; } }
+    .navbar-wordmark-title {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--brand-red-dark);
+      letter-spacing: -0.025em;
+    }
+    .navbar-wordmark-subtitle {
+      display: block;
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--stone-500);
+      margin-top: 0.25rem;
+    }
+    .navbar-nav {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0 0.75rem;
+    }
+    @media (min-width: 640px) { .navbar-nav { padding: 0 1.25rem; } }
+    .navbar-links {
+      display: none;
+      flex: 1;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    @media (min-width: 1024px) { .navbar-links { display: flex; } }
+    .navbar-link {
+      position: relative;
+      white-space: nowrap;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--stone-500);
+      transition: color 0.15s;
+    }
+    @media (min-width: 1280px) { .navbar-link { padding: 0.25rem 0.625rem; font-size: 0.8125rem; } }
+    .navbar-link:hover { color: var(--stone-950); }
+    .navbar-link.active { color: var(--stone-950); font-weight: 600; }
+    .navbar-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -0.25rem;
+      left: 0.5rem;
+      right: 0.5rem;
+      height: 0.125rem;
+      border-radius: 9999px;
+      background: var(--brand-red);
+    }
+    .navbar-separator {
+      width: 1px;
+      height: 0.75rem;
+      margin: 0 0.125rem;
+      background: var(--stone-200);
+    }
+    .navbar-cta {
+      display: none;
+      height: 2.25rem;
+      align-items: center;
+      border-radius: 0.375rem;
+      background: var(--brand-red);
+      padding: 0 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      transition: background 0.15s;
+    }
+    @media (min-width: 1024px) { .navbar-cta { display: inline-flex; } }
+    .navbar-cta:hover { background: var(--brand-red-dark); }
+
+    /* Page Hero */
+    .page-hero {
+      position: relative;
+      padding: 5rem 0;
+      color: #fff;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { .page-hero { padding: 7rem 0; } }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(12,10,9,0.88) 0%, rgba(28,25,23,0.78) 50%, rgba(68,64,60,0.68) 100%);
+    }
+    .page-hero-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4rem;
+      background: linear-gradient(to top, #fff, transparent);
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 48rem;
+    }
+    .page-hero-eyebrow {
+      color: var(--brand-orange);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+    .page-hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.25rem, 6vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      line-height: 1.1;
+    }
+    .page-hero-subtitle {
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.6;
+      border-left: 4px solid var(--brand-orange);
+      padding-left: 1.25rem;
+    }
+
+    /* Calendar Section */
+    .calendar-section { padding: 4rem 0; }
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .calendar-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--stone-900);
+    }
+    .calendar-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--brand-red);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+    }
+    .calendar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--stone-500);
+    }
+    .calendar-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .calendar-legend-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+    }
+    .calendar-legend-dot.taller { background: var(--brand-red); }
+    .calendar-legend-dot.conferencia { background: var(--brand-coral); }
+    .calendar-legend-dot.competencia { background: var(--brand-orange); }
+    .calendar-legend-dot.social { background: var(--stone-400); }
+
+    .calendar-wrapper {
+      overflow: hidden;
+      border-radius: 0.5rem;
+      border: 1px solid var(--stone-200);
+      background: #fff;
+    }
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-bottom: 1px solid var(--stone-200);
+      background: var(--stone-50);
+    }
+    .calendar-weekday {
+      padding: 0.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--stone-500);
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background: var(--stone-200);
+    }
+    .calendar-day {
+      min-height: 3.75rem;
+      padding: 0.25rem;
+      background: #fff;
+    }
+    @media (min-width: 640px) { .calendar-day { min-height: 6.5rem; padding: 0.375rem; } }
+    .calendar-day.other-month { background: var(--stone-50); }
+    .calendar-day.today {
+      background: rgba(188, 45, 41, 0.05);
+      box-shadow: inset 0 0 0 1px var(--brand-red);
+    }
+    .calendar-day-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--stone-700);
+    }
+    @media (min-width: 640px) { .calendar-day-number { width: 1.75rem; height: 1.75rem; font-size: 0.875rem; } }
+    .calendar-day.today .calendar-day-number {
+      background: var(--brand-red);
+      color: #fff;
+      font-weight: 600;
+    }
+    .calendar-day.other-month .calendar-day-number { color: var(--stone-400); }
+    .calendar-events {
+      margin-top: 0.25rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+    @media (min-width: 640px) { .calendar-events { display: flex; } }
+    .calendar-event {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.25rem;
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      color: var(--stone-700);
+      overflow: hidden;
+    }
+    .calendar-event:hover { background: var(--stone-100); }
+    .calendar-event-dot {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .calendar-event-dot.taller { background: var(--brand-red); }
+    .calendar-event-dot.conferencia { background: var(--brand-coral); }
+    .calendar-event-dot.competencia { background: var(--brand-orange); }
+    .calendar-event-dot.social { background: var(--stone-400); }
+    .calendar-event-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .calendar-event.past { opacity: 0.55; }
+    .calendar-dots {
+      margin-top: 0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0 0.25rem;
+    }
+    @media (min-width: 640px) { .calendar-dots { display: none; } }
+    .calendar-dot {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+    }
+    .calendar-dot.taller { background: var(--brand-red); }
+    .calendar-dot.conferencia { background: var(--brand-coral); }
+    .calendar-dot.competencia { background: var(--brand-orange); }
+    .calendar-dot.social { background: var(--stone-400); }
+    .calendar-dot.past { opacity: 0.5; }
+
+    /* IEEEXtreme Spotlight */
+    .xtreme {
+      position: relative;
+      padding: 2rem 0;
+      overflow: hidden;
+    }
+    .xtreme-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4.8/1;
+      min-height: 13.5rem;
+      max-height: 24rem;
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) { .xtreme-card { min-height: 14.5rem; aspect-ratio: 4.2/1; } }
+    .xtreme-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 76% 20%;
+    }
+    .xtreme-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(12,10,9,0.92) 0%, rgba(28,25,23,0.82) 30%, rgba(41,37,36,0.4) 46%, transparent 68%);
+    }
+    .xtreme-content {
+      position: relative;
+      display: flex;
+      height: 100%;
+      min-height: inherit;
+      align-items: center;
+    }
+    .xtreme-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+    @media (min-width: 640px) { .xtreme-inner { padding: 1.5rem; } }
+    @media (min-width: 1024px) { .xtreme-inner { padding: 1.5rem 2rem; } }
+    .xtreme-text { max-width: 36rem; }
+    @media (min-width: 768px) { .xtreme-text { max-width: 42rem; } }
+    .xtreme-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: 0.625rem;
+    }
+    .xtreme-badge-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+    }
+    .xtreme-badge-icon svg { color: var(--brand-orange); }
+    .xtreme-badge-text {
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--brand-orange);
+    }
+    .xtreme-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 1.875rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+    @media (min-width: 768px) { .xtreme-title { font-size: 1.875rem; } }
+    .xtreme-description {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.6;
+      max-width: 32rem;
+    }
+    @media (min-width: 640px) { .xtreme-description { max-width: 32rem; } }
+    .xtreme-label {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.375rem 0.625rem;
+      border-radius: 0.375rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(4px);
+    }
+    @media (min-width: 640px) { .xtreme-label { top: 1.5rem; right: 2rem; } }
+    @media (min-width: 1024px) { .xtreme-label { right: 3rem; } }
+    .xtreme-label-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #fff;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      position: relative;
+      padding: 4rem 0;
+      overflow: hidden;
+      min-height: 300px;
+    }
+    @media (min-width: 768px) { .cta-banner { padding: 5rem 0; } }
+    .cta-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cta-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,10,9,0.45) 0%, rgba(28,25,23,0.35) 45%, rgba(12,10,9,0.5) 100%);
+    }
+    .cta-banner-content {
+      position: relative;
+      z-index: 10;
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 1px 12px rgba(0,0,0,0.55);
+    }
+    @media (min-width: 640px) { .cta-banner-content { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .cta-banner-content { padding: 0 2rem; } }
+    .cta-banner-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .cta-banner-subtitle {
+      font-size: 1.25rem;
+      color: rgba(243, 244, 246, 1);
+    }
+
+    /* Footer */
+    .footer { background: #fff; }
+    .footer-accent {
+      height: 0.125rem;
+      width: 100%;
+      background: var(--brand-red);
+    }
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    @media (min-width: 640px) { .footer-content { padding: 1rem 1.5rem; } }
+    @media (min-width: 1024px) { .footer-content { padding: 1rem 2rem; } }
+    .footer-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.6875rem;
+      color: var(--stone-500);
+    }
+    @media (min-width: 768px) {
+      .footer-grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 0.375rem;
+      min-width: 0;
+    }
+    .footer-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+    .footer-contact-item svg {
+      color: var(--stone-400);
+      flex-shrink: 0;
+    }
+    .footer-contact-item a:hover { color: var(--stone-900); }
+    .footer-separator {
+      display: none;
+      color: var(--stone-300);
+    }
+    @media (min-width: 640px) { .footer-separator { display: inline; } }
+    .footer-social {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+    @media (min-width: 768px) { .footer-social { justify-content: flex-end; } }
+    .footer-social-icons {
+      display: flex;
+      gap: 0.25rem;
+    }
+    .footer-social-icon {
+      padding: 0.375rem;
+      border-radius: 0.25rem;
+      color: var(--stone-400);
+      transition: color 0.15s;
+    }
+    .footer-social-icon:hover { color: var(--stone-900); }
+    .footer-copyright {
+      font-family: monospace;
+      font-size: 0.625rem;
+      color: var(--stone-400);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-logo" aria-label="Ir al inicio">
+      <img src="images/branch-logo.png" alt="Logo IEEE CUC">
+      <div class="navbar-wordmark">
+        <span class="navbar-wordmark-title font-display">IEEE CUC</span>
+        <span class="navbar-wordmark-subtitle">Student Branch</span>
+      </div>
+    </a>
+    <div class="navbar-nav">
+      <div class="navbar-links">
+        <a href="index.html" class="navbar-link">Inicio</a>
+        <span class="navbar-separator"></span>
+        <a href="quienes-somos.html" class="navbar-link">Quiénes Somos</a>
+        <span class="navbar-separator"></span>
+        <a href="junta-directiva.html" class="navbar-link">Junta</a>
+        <span class="navbar-separator"></span>
+        <a href="capitulos.html" class="navbar-link">Capítulos</a>
+        <span class="navbar-separator"></span>
+        <a href="eventos.html" class="navbar-link active">Eventos</a>
+        <span class="navbar-separator"></span>
+        <a href="proyectos.html" class="navbar-link">Proyectos</a>
+        <span class="navbar-separator"></span>
+        <a href="membresia.html" class="navbar-link">Membresía</a>
+        <span class="navbar-separator"></span>
+        <a href="contacto.html" class="navbar-link">Contacto</a>
+      </div>
+      <a href="membresia.html" class="navbar-cta">Únete</a>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <img src="images/campus/campus-nocturno.png" alt="" class="page-hero-bg" aria-hidden>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-fade"></div>
+    <div class="container">
+      <div class="page-hero-content">
+        <p class="page-hero-eyebrow">IEEE CUC</p>
+        <h1 class="page-hero-title font-display">Eventos</h1>
+        <p class="page-hero-subtitle">Calendario de actividades, talleres y competencias de la rama</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calendar Section -->
+  <section class="calendar-section">
+    <div class="container">
+      <div class="calendar-header">
+        <h2 class="calendar-title font-display">Próximos eventos</h2>
+        <span class="calendar-badge">8 eventos</span>
+      </div>
+
+      <div class="calendar-legend">
+        <span class="calendar-legend-item">
+          <span class="calendar-legend-dot taller"></span>
+          <span>Taller</span>
+        </span>
+        <span class="calendar-legend-item">
+          <span class="calendar-legend-dot conferencia"></span>
+          <span>Conferencia</span>
+        </span>
+        <span class="calendar-legend-item">
+          <span class="calendar-legend-dot competencia"></span>
+          <span>Competencia</span>
+        </span>
+        <span class="calendar-legend-item">
+          <span class="calendar-legend-dot social"></span>
+          <span>Social</span>
+        </span>
+      </div>
+
+      <div class="calendar-wrapper">
+        <div class="calendar-weekdays">
+          <div class="calendar-weekday">L</div>
+          <div class="calendar-weekday">M</div>
+          <div class="calendar-weekday">X</div>
+          <div class="calendar-weekday">J</div>
+          <div class="calendar-weekday">V</div>
+          <div class="calendar-weekday">S</div>
+          <div class="calendar-weekday">D</div>
+        </div>
+        <div class="calendar-grid">
+          <!-- Week 1 -->
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">27</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">28</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">29</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">30</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">31</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">1</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">2</div>
+          </div>
+
+          <!-- Week 2 -->
+          <div class="calendar-day">
+            <div class="calendar-day-number">3</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">4</div>
+          </div>
+          <div class="calendar-day today">
+            <div class="calendar-day-number">5</div>
+            <div class="calendar-events">
+              <div class="calendar-event">
+                <span class="calendar-event-dot taller"></span>
+                <span class="calendar-event-title">Taller de Arduino</span>
+              </div>
+            </div>
+            <div class="calendar-dots">
+              <span class="calendar-dot taller"></span>
+            </div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">6</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">7</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">8</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">9</div>
+          </div>
+
+          <!-- Week 3 -->
+          <div class="calendar-day">
+            <div class="calendar-day-number">10</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">11</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">12</div>
+            <div class="calendar-events">
+              <div class="calendar-event">
+                <span class="calendar-event-dot conferencia"></span>
+                <span class="calendar-event-title">Charla IA</span>
+              </div>
+            </div>
+            <div class="calendar-dots">
+              <span class="calendar-dot conferencia"></span>
+            </div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">13</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">14</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">15</div>
+            <div class="calendar-events">
+              <div class="calendar-event past">
+                <span class="calendar-event-dot competencia"></span>
+                <span class="calendar-event-title">IEEEXtreme</span>
+              </div>
+            </div>
+            <div class="calendar-dots">
+              <span class="calendar-dot competencia past"></span>
+            </div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">16</div>
+          </div>
+
+          <!-- Week 4 -->
+          <div class="calendar-day">
+            <div class="calendar-day-number">17</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">18</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">19</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">20</div>
+            <div class="calendar-events">
+              <div class="calendar-event">
+                <span class="calendar-event-dot social"></span>
+                <span class="calendar-event-title">Networking</span>
+              </div>
+            </div>
+            <div class="calendar-dots">
+              <span class="calendar-dot social"></span>
+            </div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">21</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">22</div>
+            <div class="calendar-events">
+              <div class="calendar-event">
+                <span class="calendar-event-dot taller"></span>
+                <span class="calendar-event-title">Python Básico</span>
+              </div>
+            </div>
+            <div class="calendar-dots">
+              <span class="calendar-dot taller"></span>
+            </div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">23</div>
+          </div>
+
+          <!-- Week 5 -->
+          <div class="calendar-day">
+            <div class="calendar-day-number">24</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">25</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">26</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">27</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">28</div>
+            <div class="calendar-events">
+              <div class="calendar-event">
+                <span class="calendar-event-dot conferencia"></span>
+                <span class="calendar-event-title">IoT Workshop</span>
+              </div>
+            </div>
+            <div class="calendar-dots">
+              <span class="calendar-dot conferencia"></span>
+            </div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">29</div>
+          </div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">30</div>
+          </div>
+
+          <!-- Week 6 -->
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">1</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">2</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">3</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">4</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">5</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">6</div>
+          </div>
+          <div class="calendar-day other-month">
+            <div class="calendar-day-number">7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IEEEXtreme Spotlight -->
+  <section class="xtreme">
+    <div class="container">
+      <div class="xtreme-card">
+        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1600&q=80" alt="IEEEXtreme" class="xtreme-bg">
+        <div class="xtreme-overlay"></div>
+        <div class="xtreme-content">
+          <div class="xtreme-inner">
+            <div class="xtreme-text">
+              <div class="xtreme-badge">
+                <div class="xtreme-badge-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                </div>
+                <span class="xtreme-badge-text">24 horas · Competencia global</span>
+              </div>
+              <h2 class="xtreme-title font-display">IEEEXtreme Programming Contest</h2>
+              <p class="xtreme-description">La competencia de programación más grande del mundo. 24 horas de código, problemas desafiantes y equipos de todo el planeta.</p>
+            </div>
+          </div>
+        </div>
+        <div class="xtreme-label">
+          <span class="xtreme-label-text font-display">IEEEXtreme</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <img src="images/campus/campus-nocturno.png" alt="" class="cta-banner-bg" aria-hidden>
+    <div class="cta-banner-overlay"></div>
+    <div class="cta-banner-content">
+      <h2 class="cta-banner-title font-display">¿Quieres participar en nuestros eventos?</h2>
+      <p class="cta-banner-subtitle">Únete a IEEE CUC y accede a talleres, conferencias y competencias exclusivas</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-accent"></div>
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-contact">
+          <span class="footer-contact-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Cl. 58 #55-66, Barranquilla</span>
+          </span>
+          <span class="footer-separator">·</span>
+          <span class="footer-contact-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+57 605 3853400</span>
+          </span>
+          <span class="footer-separator">·</span>
+          <span class="footer-contact-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a href="mailto:ieee@cuc.edu.co">ieee@cuc.edu.co</a>
+          </span>
+        </div>
+        <div class="footer-social">
+          <div class="footer-social-icons">
+            <a href="#" class="footer-social-icon" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="#" class="footer-social-icon" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="footer-social-icon" aria-label="Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+            <a href="#" class="footer-social-icon" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="footer-social-icon" aria-label="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+          </div>
+          <p class="footer-copyright">© 2026 IEEE CUC</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
