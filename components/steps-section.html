@@ -1,0 +1,115 @@
+<!-- steps-section.html — Pasos para unirse a IEEE con botón CTA. -->
+<style>
+  .steps-section { padding: 4rem 0; }
+  .steps-intro {
+    text-align: center;
+    max-width: 42rem;
+    margin: 0 auto 3rem;
+  }
+  .steps-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--stone-900);
+    margin-bottom: 1rem;
+  }
+  .steps-subtitle {
+    color: var(--stone-600);
+    line-height: 1.6;
+  }
+  .steps-list {
+    max-width: 48rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .step-number {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--brand-red);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-content {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--stone-200);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+  }
+  .step-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--stone-900);
+    margin-bottom: 0.5rem;
+  }
+  .step-text {
+    color: var(--stone-600);
+    line-height: 1.6;
+  }
+  .step-cta {
+    margin-top: 3rem;
+    text-align: center;
+  }
+  .step-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    padding: 0 2rem;
+    background: var(--brand-red);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0.375rem;
+    transition: background 0.15s;
+  }
+  .step-button:hover { background: var(--brand-red-dark); }
+</style>
+<section class="steps-section">
+  <div class="container">
+    <div class="steps-intro">
+      <h2 class="steps-title font-display">¿Cómo unirte?</h2>
+      <p class="steps-subtitle">Tres simples pasos para formar parte de IEEE CUC</p>
+    </div>
+    <div class="steps-list">
+      <div class="step">
+        <div class="step-number font-display">1</div>
+        <div class="step-content">
+          <h3 class="step-title font-display">Regístrate en IEEE.org</h3>
+          <p class="step-text">Crea tu cuenta en el sitio oficial de IEEE y selecciona la membresía estudiantil. Como estudiante de la CUC, recibes descuentos especiales.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number font-display">2</div>
+        <div class="step-content">
+          <h3 class="step-title font-display">Únete a la rama CUC</h3>
+          <p class="step-text">Una vez registrado en IEEE, contáctanos para unirte a la rama estudiantil de la Universidad de la Costa. Te agregaremos a nuestros canales de comunicación.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number font-display">3</div>
+        <div class="step-content">
+          <h3 class="step-title font-display">Participa activamente</h3>
+          <p class="step-text">Asiste a reuniones, únete a un capítulo técnico, participa en proyectos y eventos. Aprovecha al máximo tu membresía.</p>
+        </div>
+      </div>
+    </div>
+    <div class="step-cta">
+      <a href="https://www.ieee.org/membership/join/index.html" target="_blank" rel="noopener noreferrer" class="step-button">Registrarse en IEEE.org</a>
+    </div>
+  </div>
+</section>

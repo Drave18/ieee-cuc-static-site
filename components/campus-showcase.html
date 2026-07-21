@@ -1,0 +1,126 @@
+<!-- campus-showcase.html — Sección "Nuestro campus" con imagen y dirección. -->
+<style>
+  .campus { background: #fff; }
+  .campus-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 1024px) { .campus-grid { grid-template-columns: repeat(12, 1fr); gap: 4rem; } }
+  .campus-text { order: 2; }
+  @media (min-width: 1024px) { .campus-text { order: 1; grid-column: span 5; } }
+  .campus-image { order: 1; position: relative; }
+  @media (min-width: 1024px) { .campus-image { order: 2; grid-column: span 7; } }
+  .campus-image-frame {
+    position: absolute;
+    inset: -0.75rem;
+    border-radius: 1rem;
+    background: var(--stone-200);
+    transform: rotate(-2deg);
+    opacity: 0.9;
+  }
+  .campus-image-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    transform: rotate(1deg);
+    transition: transform 0.5s;
+  }
+  .campus-image-card:hover { transform: rotate(0deg); }
+  .campus-image-card img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+  .campus-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(12,10,9,0.5), transparent, transparent);
+  }
+  .campus-image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+  }
+  .campus-image-caption-title {
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.025em;
+  }
+  .campus-image-caption-subtitle {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+  }
+  .campus-description {
+    margin-top: 2rem;
+    color: var(--stone-600);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .campus-address {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: var(--stone-600);
+  }
+  .campus-address-icon {
+    color: var(--brand-red);
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+  .campus-address-text { font-size: 0.875rem; line-height: 1.5; }
+  .campus-address-text strong { color: var(--brand-red); font-weight: 500; }
+  .campus-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    color: var(--brand-red);
+    font-weight: 600;
+    transition: color 0.15s;
+  }
+  .campus-link:hover { color: var(--brand-red-dark); }
+</style>
+<section class="campus">
+  <div class="container">
+    <div class="campus-grid">
+      <div class="campus-text">
+        <div class="section-heading" style="text-align: left;">
+          <p class="section-heading-label">Nuestro campus</p>
+          <h2 class="section-heading-title">Desde el corazón de la CUC</h2>
+        </div>
+        <p class="campus-description">Somos la rama estudiantil IEEE en tu universidad. Aquí conectamos ingeniería, innovación y comunidad — en el mismo campus donde estudias cada día.</p>
+        <div class="campus-address">
+          <svg class="campus-address-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="campus-address-text">
+            Cl. 58 #55-66, Barranquilla, Atlántico<br>
+            <strong>Universidad de la Costa</strong>
+          </div>
+        </div>
+        <a href="quienes-somos.html" class="campus-link">
+          Conoce nuestra historia
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="campus-image">
+        <div class="campus-image-frame"></div>
+        <div class="campus-image-card">
+          <img src="images/campus/entrada-principal.png" alt="Entrada principal Universidad de la Costa">
+          <div class="campus-image-overlay"></div>
+          <div class="campus-image-caption">
+            <p class="campus-image-caption-title font-display">UNIVERSIDAD DE LA COSTA</p>
+            <p class="campus-image-caption-subtitle">Donde nace IEEE CUC</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

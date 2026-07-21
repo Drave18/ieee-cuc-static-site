@@ -1,0 +1,64 @@
+<!-- about-section.html — Sección "Nuestra Historia" con imagen y texto. -->
+<style>
+  .about-section { padding: 4rem 0; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 1024px) { .about-grid { grid-template-columns: repeat(2, 1fr); } }
+  .about-image {
+    position: relative;
+  }
+  .about-image-frame {
+    position: absolute;
+    inset: -0.75rem;
+    border-radius: 1rem;
+    background: var(--stone-200);
+    transform: rotate(2deg);
+    opacity: 0.8;
+  }
+  .about-image-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  }
+  .about-image-card img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+  .about-text h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--stone-900);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  .about-text p {
+    color: var(--stone-600);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+</style>
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <div class="about-image-frame"></div>
+        <div class="about-image-card">
+          <img src="images/campus/entrada-principal.png" alt="Universidad de la Costa">
+        </div>
+      </div>
+      <div class="about-text">
+        <h2 class="font-display">Nuestra Historia</h2>
+        <p>La Rama Estudiantil IEEE de la Universidad de la Costa fue fundada con el propósito de conectar a estudiantes de ingeniería con la comunidad tecnológica global.</p>
+        <p>Desde nuestros inicios, hemos organizado talleres, conferencias y competencias que complementan la formación académica y preparan a nuestros miembros para los desafíos del mundo profesional.</p>
+        <p>Hoy somos una comunidad vibrante de más de 150 estudiantes apasionados por la tecnología, la innovación y el liderazgo.</p>
+      </div>
+    </div>
+  </div>
+</section>

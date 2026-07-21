@@ -1,0 +1,142 @@
+<!-- navbar.html — Barra de navegación. Añadir clase `active` al link de la página actual. -->
+<style>
+  .navbar {
+    position: relative;
+    display: flex;
+    height: 4.5rem;
+    width: 100%;
+    align-items: stretch;
+    border-bottom: 1px solid var(--stone-200);
+    background: #fff;
+    box-shadow: 0 2px 16px -6px rgba(0,0,0,0.15);
+  }
+  .navbar-logo {
+    display: flex;
+    flex-shrink: 0;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+  @media (min-width: 640px) { .navbar-logo { padding: 0 1.5rem; } }
+  @media (min-width: 1024px) { .navbar-logo { padding: 0 2rem; } }
+  .navbar-logo img {
+    height: 2.75rem;
+    width: auto;
+    mix-blend-mode: multiply;
+  }
+  .navbar-wordmark {
+    display: none;
+    border-left: 1px solid var(--stone-200);
+    padding-left: 0.75rem;
+    text-align: left;
+    line-height: 1;
+  }
+  @media (min-width: 768px) { .navbar-wordmark { display: block; } }
+  .navbar-wordmark-title {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--brand-red-dark);
+    letter-spacing: -0.025em;
+  }
+  .navbar-wordmark-subtitle {
+    display: block;
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--stone-500);
+    margin-top: 0.25rem;
+  }
+  .navbar-nav {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0 0.75rem;
+  }
+  @media (min-width: 640px) { .navbar-nav { padding: 0 1.25rem; } }
+  .navbar-links {
+    display: none;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  @media (min-width: 1024px) { .navbar-links { display: flex; } }
+  .navbar-link {
+    position: relative;
+    white-space: nowrap;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--stone-500);
+    transition: color 0.15s;
+  }
+  @media (min-width: 1280px) { .navbar-link { padding: 0.25rem 0.625rem; font-size: 0.8125rem; } }
+  .navbar-link:hover { color: var(--stone-950); }
+  .navbar-link.active { color: var(--stone-950); font-weight: 600; }
+  .navbar-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -0.25rem;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 0.125rem;
+    border-radius: 9999px;
+    background: var(--brand-red);
+  }
+  .navbar-separator {
+    width: 1px;
+    height: 0.75rem;
+    margin: 0 0.125rem;
+    background: var(--stone-200);
+  }
+  .navbar-cta {
+    display: none;
+    height: 2.25rem;
+    align-items: center;
+    border-radius: 0.375rem;
+    background: var(--brand-red);
+    padding: 0 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    transition: background 0.15s;
+  }
+  @media (min-width: 1024px) { .navbar-cta { display: inline-flex; } }
+  .navbar-cta:hover { background: var(--brand-red-dark); }
+</style>
+<nav class="navbar">
+  <a href="index.html" class="navbar-logo" aria-label="Ir al inicio">
+    <img src="images/branch-logo.png" alt="Logo IEEE CUC">
+    <div class="navbar-wordmark">
+      <span class="navbar-wordmark-title font-display">IEEE CUC</span>
+      <span class="navbar-wordmark-subtitle">Student Branch</span>
+    </div>
+  </a>
+  <div class="navbar-nav">
+    <div class="navbar-links">
+      <a href="index.html" class="navbar-link">Inicio</a>
+      <span class="navbar-separator"></span>
+      <a href="quienes-somos.html" class="navbar-link">Quiénes Somos</a>
+      <span class="navbar-separator"></span>
+      <a href="junta-directiva.html" class="navbar-link">Junta</a>
+      <span class="navbar-separator"></span>
+      <a href="capitulos.html" class="navbar-link">Capítulos</a>
+      <span class="navbar-separator"></span>
+      <a href="eventos.html" class="navbar-link">Eventos</a>
+      <span class="navbar-separator"></span>
+      <a href="proyectos.html" class="navbar-link">Proyectos</a>
+      <span class="navbar-separator"></span>
+      <a href="membresia.html" class="navbar-link">Membresía</a>
+      <span class="navbar-separator"></span>
+      <a href="contacto.html" class="navbar-link">Contacto</a>
+    </div>
+    <a href="membresia.html" class="navbar-cta">Únete</a>
+  </div>
+</nav>

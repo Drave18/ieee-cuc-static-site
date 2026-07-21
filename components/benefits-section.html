@@ -1,0 +1,95 @@
+<!-- benefits-section.html — Sección de beneficios de membresía con tarjetas (fondo crema). -->
+<style>
+  .benefits-section { padding: 4rem 0; background: var(--brand-cream); }
+  .benefits-intro {
+    text-align: center;
+    max-width: 42rem;
+    margin: 0 auto 3rem;
+  }
+  .benefits-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--stone-900);
+    margin-bottom: 1rem;
+  }
+  .benefits-subtitle {
+    color: var(--stone-600);
+    line-height: 1.6;
+  }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+  @media (min-width: 768px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
+  .benefit-card {
+    background: #fff;
+    border: 1px solid var(--stone-200);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+  }
+  .benefit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background: var(--brand-red);
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .benefit-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--stone-900);
+    margin-bottom: 0.5rem;
+  }
+  .benefit-text {
+    color: var(--stone-600);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+</style>
+<section class="benefits-section">
+  <div class="container">
+    <div class="benefits-intro">
+      <h2 class="benefits-title font-display">¿Por qué unirte a IEEE?</h2>
+      <p class="benefits-subtitle">Como miembro de IEEE, accedes a una red global de profesionales, recursos educativos y oportunidades de desarrollo.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3 class="benefit-title font-display">Acceso a publicaciones</h3>
+        <p class="benefit-text">Más de 5 millones de documentos técnicos, revistas y conferencias en IEEE Xplore.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="benefit-title font-display">Networking global</h3>
+        <p class="benefit-text">Conecta con más de 400,000 ingenieros en 160 países y participa en eventos internacionales.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+        </div>
+        <h3 class="benefit-title font-display">Certificaciones</h3>
+        <p class="benefit-text">Descuentos en certificaciones profesionales y cursos de desarrollo continuo.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="benefit-title font-display">Eventos exclusivos</h3>
+        <p class="benefit-text">Participa en talleres, conferencias y competencias con descuentos para miembros.</p>
+      </div>
+    </div>
+  </div>
+</section>

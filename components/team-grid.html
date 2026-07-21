@@ -1,0 +1,215 @@
+<!-- team-grid.html — Grid de tarjetas de miembros de la junta directiva. -->
+<style>
+  .team-section { padding: 4rem 0; }
+  .team-intro {
+    text-align: center;
+    color: var(--stone-600);
+    max-width: 42rem;
+    margin: 0 auto 3rem;
+  }
+  .team-intro a { color: var(--brand-red); font-weight: 500; }
+  .team-intro a:hover { text-decoration: underline; }
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  @media (min-width: 640px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+  .team-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border: 1px solid var(--stone-200);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: box-shadow 0.3s, transform 0.3s;
+    text-align: center;
+  }
+  .team-card:hover {
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15);
+    transform: translateY(-4px);
+  }
+  .team-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+  .team-card-photo {
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: #fff;
+    padding: 0.375rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    border: 1px solid var(--stone-200);
+  }
+  .team-card-photo img {
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  @media (min-width: 640px) { .team-card-photo img { width: 8rem; height: 8rem; } }
+  .team-card:hover .team-card-photo img { transform: scale(1.05); }
+  .team-card-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--stone-900);
+  }
+  .team-card-role {
+    margin-top: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--brand-red);
+  }
+  .team-card-divider {
+    width: 2.5rem;
+    height: 1px;
+    background: var(--stone-200);
+    margin: 1rem auto;
+  }
+  .team-card-bio {
+    font-size: 0.875rem;
+    color: var(--stone-600);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .team-card-contact {
+    margin-top: auto;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--stone-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .team-card-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--stone-500);
+    transition: background 0.15s, color 0.15s;
+  }
+  .team-card-contact-link:hover {
+    background: var(--stone-50);
+    color: var(--brand-red);
+  }
+  .team-card-contact-link svg { flex-shrink: 0; }
+</style>
+<section class="team-section">
+  <div class="container">
+    <p class="team-intro">
+      La junta directiva principal coordina la rama estudiantil IEEE CUC. Cada capítulo técnico tiene su propia junta en su <a href="capitulos.html">página de capítulo</a>.
+    </p>
+    <ul class="team-grid">
+      <li>
+        <div class="team-card">
+          <div class="team-card-header">
+            <div class="team-card-photo">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Juan Pérez">
+            </div>
+            <h3 class="team-card-name font-display">Juan Pérez</h3>
+            <p class="team-card-role">Presidente</p>
+            <div class="team-card-divider"></div>
+            <p class="team-card-bio">Lidera la visión estratégica de la rama y coordina con IEEE global.</p>
+          </div>
+          <div class="team-card-contact">
+            <a href="mailto:juan.perez@cuc.edu.co" class="team-card-contact-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>juan.perez@cuc.edu.co</span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="team-card">
+          <div class="team-card-header">
+            <div class="team-card-photo">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="María González">
+            </div>
+            <h3 class="team-card-name font-display">María González</h3>
+            <p class="team-card-role">Vicepresidente</p>
+            <div class="team-card-divider"></div>
+            <p class="team-card-bio">Apoya al presidente y gestiona los proyectos internos de la rama.</p>
+          </div>
+          <div class="team-card-contact">
+            <a href="mailto:maria.gonzalez@cuc.edu.co" class="team-card-contact-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>maria.gonzalez@cuc.edu.co</span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="team-card">
+          <div class="team-card-header">
+            <div class="team-card-photo">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Carlos Rodríguez">
+            </div>
+            <h3 class="team-card-name font-display">Carlos Rodríguez</h3>
+            <p class="team-card-role">Secretario</p>
+            <div class="team-card-divider"></div>
+            <p class="team-card-bio">Documenta las actividades y mantiene la comunicación interna.</p>
+          </div>
+          <div class="team-card-contact">
+            <a href="mailto:carlos.rodriguez@cuc.edu.co" class="team-card-contact-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>carlos.rodriguez@cuc.edu.co</span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="team-card">
+          <div class="team-card-header">
+            <div class="team-card-photo">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" alt="Ana Martínez">
+            </div>
+            <h3 class="team-card-name font-display">Ana Martínez</h3>
+            <p class="team-card-role">Tesorero</p>
+            <div class="team-card-divider"></div>
+            <p class="team-card-bio">Administra los recursos financieros y presupuestos de la rama.</p>
+          </div>
+          <div class="team-card-contact">
+            <a href="mailto:ana.martinez@cuc.edu.co" class="team-card-contact-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>ana.martinez@cuc.edu.co</span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="team-card">
+          <div class="team-card-header">
+            <div class="team-card-photo">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Luis Sánchez">
+            </div>
+            <h3 class="team-card-name font-display">Luis Sánchez</h3>
+            <p class="team-card-role">Consejero</p>
+            <div class="team-card-divider"></div>
+            <p class="team-card-bio">Asesora estratégicamente a la junta con experiencia IEEE.</p>
+          </div>
+          <div class="team-card-contact">
+            <a href="mailto:luis.sanchez@cuc.edu.co" class="team-card-contact-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>luis.sanchez@cuc.edu.co</span>
+            </a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

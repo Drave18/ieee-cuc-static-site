@@ -1,0 +1,133 @@
+<!-- xtreme-spotlight.html — Banner spotlight de IEEEXtreme con imagen de fondo. -->
+<style>
+  .xtreme {
+    position: relative;
+    padding: 2rem 0;
+    overflow: hidden;
+  }
+  .xtreme-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4.8/1;
+    min-height: 13.5rem;
+    max-height: 24rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  @media (min-width: 640px) { .xtreme-card { min-height: 14.5rem; aspect-ratio: 4.2/1; } }
+  .xtreme-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 76% 20%;
+  }
+  .xtreme-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(12,10,9,0.92) 0%, rgba(28,25,23,0.82) 30%, rgba(41,37,36,0.4) 46%, transparent 68%);
+  }
+  .xtreme-content {
+    position: relative;
+    display: flex;
+    height: 100%;
+    min-height: inherit;
+    align-items: center;
+  }
+  .xtreme-inner {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem;
+  }
+  @media (min-width: 640px) { .xtreme-inner { padding: 1.5rem; } }
+  @media (min-width: 1024px) { .xtreme-inner { padding: 1.5rem 2rem; } }
+  .xtreme-text { max-width: 36rem; }
+  @media (min-width: 768px) { .xtreme-text { max-width: 42rem; } }
+  .xtreme-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.625rem;
+  }
+  .xtreme-badge-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+  }
+  .xtreme-badge-icon svg { color: var(--brand-orange); }
+  .xtreme-badge-text {
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--brand-orange);
+  }
+  .xtreme-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+  @media (min-width: 768px) { .xtreme-title { font-size: 1.875rem; } }
+  .xtreme-description {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+    max-width: 32rem;
+  }
+  @media (min-width: 640px) { .xtreme-description { max-width: 32rem; } }
+  .xtreme-label {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: 0.375rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(4px);
+  }
+  @media (min-width: 640px) { .xtreme-label { top: 1.5rem; right: 2rem; } }
+  @media (min-width: 1024px) { .xtreme-label { right: 3rem; } }
+  .xtreme-label-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #fff;
+  }
+</style>
+<section class="xtreme">
+  <div class="container">
+    <div class="xtreme-card">
+      <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1600&q=80" alt="IEEEXtreme" class="xtreme-bg">
+      <div class="xtreme-overlay"></div>
+      <div class="xtreme-content">
+        <div class="xtreme-inner">
+          <div class="xtreme-text">
+            <div class="xtreme-badge">
+              <div class="xtreme-badge-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              </div>
+              <span class="xtreme-badge-text">24 horas · Competencia global</span>
+            </div>
+            <h2 class="xtreme-title font-display">IEEEXtreme Programming Contest</h2>
+            <p class="xtreme-description">La competencia de programación más grande del mundo. 24 horas de código, problemas desafiantes y equipos de todo el planeta.</p>
+          </div>
+        </div>
+      </div>
+      <div class="xtreme-label">
+        <span class="xtreme-label-text font-display">IEEEXtreme</span>
+      </div>
+    </div>
+  </div>
+</section>

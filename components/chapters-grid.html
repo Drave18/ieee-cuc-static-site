@@ -1,0 +1,143 @@
+<!-- chapters-grid.html — Grid compacto de capítulos (home, 4 columnas). -->
+<style>
+  .chapters { background: var(--stone-50); }
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  @media (min-width: 640px) { .chapters-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .chapters-grid { grid-template-columns: repeat(4, 1fr); } }
+  .chapter-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border: 1px solid var(--stone-200);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .chapter-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    border-color: var(--stone-300);
+  }
+  .chapter-card-image {
+    position: relative;
+    height: 10rem;
+    overflow: hidden;
+  }
+  .chapter-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .chapter-card-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: rgba(12,10,9,0.82);
+    color: #fff;
+    font-size: 0.5625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 0.25rem 0.625rem;
+  }
+  .chapter-card-body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .chapter-card-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--stone-900);
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+  .chapter-card-description {
+    color: var(--stone-600);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+  .chapter-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--brand-red);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+</style>
+<section class="chapters">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-heading-label">Capítulos técnicos</p>
+      <h2 class="section-heading-title font-display">Especialízate en tu área</h2>
+    </div>
+    <div class="chapters-grid">
+      <a href="capitulos.html#ras" class="chapter-card">
+        <div class="chapter-card-image">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="RAS">
+          <span class="chapter-card-badge">RAS</span>
+        </div>
+        <div class="chapter-card-body">
+          <h3 class="chapter-card-title font-display">Robotics and Automation Society</h3>
+          <p class="chapter-card-description">Automatización, robótica y sistemas de control.</p>
+          <span class="chapter-card-link">
+            Ver más
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </div>
+      </a>
+      <a href="capitulos.html#cis" class="chapter-card">
+        <div class="chapter-card-image">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&q=80" alt="CIS">
+          <span class="chapter-card-badge">CIS</span>
+        </div>
+        <div class="chapter-card-body">
+          <h3 class="chapter-card-title font-display">Computer Society</h3>
+          <p class="chapter-card-description">Ciencias de la computación, software e IA.</p>
+          <span class="chapter-card-link">
+            Ver más
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </div>
+      </a>
+      <a href="capitulos.html#npss" class="chapter-card">
+        <div class="chapter-card-image">
+          <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80" alt="NPSS">
+          <span class="chapter-card-badge">NPSS</span>
+        </div>
+        <div class="chapter-card-body">
+          <h3 class="chapter-card-title font-display">Nuclear and Plasma Sciences Society</h3>
+          <p class="chapter-card-description">Energía nuclear, física de plasmas y aceleradores.</p>
+          <span class="chapter-card-link">
+            Ver más
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </div>
+      </a>
+      <a href="capitulos.html#wie" class="chapter-card">
+        <div class="chapter-card-image">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="WIE">
+          <span class="chapter-card-badge">WIE</span>
+        </div>
+        <div class="chapter-card-body">
+          <h3 class="chapter-card-title font-display">Women in Engineering</h3>
+          <p class="chapter-card-description">Mujeres en ingeniería, liderazgo y equidad.</p>
+          <span class="chapter-card-link">
+            Ver más
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+<!-- mission-vision-values.html — Tarjetas de Misión, Visión y Valores. -->
+<style>
+  .mvv-section { padding: 4rem 0; background: var(--stone-50); }
+  .mvv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  @media (min-width: 768px) { .mvv-grid { grid-template-columns: repeat(3, 1fr); } }
+  .mvv-card {
+    background: #fff;
+    border: 1px solid var(--stone-200);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+  }
+  .mvv-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--brand-red);
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .mvv-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--stone-900);
+    margin-bottom: 0.75rem;
+  }
+  .mvv-text {
+    color: var(--stone-600);
+    line-height: 1.6;
+  }
+</style>
+<section class="mvv-section">
+  <div class="container">
+    <div class="mvv-grid">
+      <div class="mvv-card">
+        <div class="mvv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3 class="mvv-title font-display">Misión</h3>
+        <p class="mvv-text">Fomentar el desarrollo profesional y técnico de estudiantes de ingeniería a través de actividades educativas, proyectos colaborativos y networking con la comunidad IEEE global.</p>
+      </div>
+      <div class="mvv-card">
+        <div class="mvv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3 class="mvv-title font-display">Visión</h3>
+        <p class="mvv-text">Ser la rama estudiantil IEEE líder en la región Caribe, reconocida por la excelencia en formación técnica, innovación en proyectos y contribución al desarrollo tecnológico de la comunidad.</p>
+      </div>
+      <div class="mvv-card">
+        <div class="mvv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+        </div>
+        <h3 class="mvv-title font-display">Valores</h3>
+        <p class="mvv-text">Excelencia técnica, colaboración, innovación, liderazgo, inclusión y compromiso con el avance de la tecnología para el beneficio de la humanidad.</p>
+      </div>
+    </div>
+  </div>
+</section>

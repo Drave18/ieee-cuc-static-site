@@ -1,0 +1,147 @@
+<!-- global-network.html — Sección oscura "Parte de la familia IEEE" con imagen. -->
+<style>
+  .global-section {
+    position: relative;
+    padding: 4rem 0;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) { .global-section { padding: 6rem 0; } }
+  .global-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(128deg, #0c0a09 0%, #1c1917 52%, #292524 100%);
+  }
+  .global-content {
+    position: relative;
+    z-index: 10;
+  }
+  .global-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 1024px) { .global-grid { grid-template-columns: repeat(12, 1fr); gap: 3rem; } }
+  .global-text {
+    color: #fff;
+  }
+  @media (min-width: 1024px) { .global-text { grid-column: span 5; } }
+  .global-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .global-badge-icon {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.1);
+  }
+  .global-badge-icon svg { color: var(--brand-orange); }
+  .global-badge-text {
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--brand-orange);
+  }
+  .global-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.875rem, 5vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+  }
+  .global-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .global-paragraph {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.9);
+    padding-left: 1rem;
+    border-left: 2px solid;
+  }
+  .global-paragraph:nth-child(1) { border-color: var(--brand-orange); }
+  .global-paragraph:nth-child(2) { border-color: rgba(255,255,255,0.35); }
+  .global-paragraph:nth-child(3) { border-color: rgba(255,255,255,0.2); }
+  .global-image {
+    position: relative;
+  }
+  @media (min-width: 1024px) { .global-image { grid-column: span 7; } }
+  .global-image-frame {
+    position: absolute;
+    inset: -0.75rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.04));
+    transform: rotate(2deg);
+    opacity: 0.5;
+  }
+  @media (min-width: 768px) { .global-image-frame { inset: -1rem; } }
+  .global-image-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .global-image-card img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+  .global-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 55%, transparent 100%);
+  }
+  .global-image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.25rem;
+  }
+  @media (min-width: 768px) { .global-image-caption { padding: 1.5rem; } }
+  .global-image-caption-text {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+  }
+</style>
+<section class="global-section">
+  <div class="global-bg"></div>
+  <div class="container">
+    <div class="global-content">
+      <div class="global-grid">
+        <div class="global-text">
+          <div class="global-badge">
+            <div class="global-badge-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <span class="global-badge-text">Red global · IEEE</span>
+          </div>
+          <h2 class="global-title font-display">Parte de la familia IEEE</h2>
+          <div class="global-paragraphs">
+            <p class="global-paragraph">IEEE es la organización técnica profesional más grande del mundo, con más de 400,000 miembros en 160 países.</p>
+            <p class="global-paragraph">Como rama estudiantil, conectamos directamente con recursos, publicaciones y oportunidades exclusivas para miembros.</p>
+            <p class="global-paragraph">Nuestros miembros acceden a descuentos en conferencias, certificaciones y una red global de profesionales.</p>
+          </div>
+        </div>
+        <div class="global-image">
+          <div class="global-image-frame"></div>
+          <div class="global-image-card">
+            <img src="images/hierarchy/ieee-global.png" alt="IEEE Global">
+            <div class="global-image-overlay"></div>
+            <div class="global-image-caption">
+              <p class="global-image-caption-text">Conectados con más de 400,000 ingenieros en todo el mundo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

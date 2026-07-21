@@ -1,0 +1,192 @@
+<!-- hero.html — Hero principal de la home con video. -->
+<style>
+  .hero {
+    position: relative;
+    min-height: min(100vh, 900px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: #fff;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.05);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(12,10,9,0.88) 0%, rgba(28,25,23,0.72) 42%, rgba(28,25,23,0.5) 68%, rgba(12,10,9,0.3) 100%);
+  }
+  .hero-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8rem;
+    background: linear-gradient(to top, #fff, transparent);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 9rem 1rem 4rem;
+  }
+  @media (min-width: 640px) { .hero-content { padding: 11rem 1.5rem 6rem; } }
+  @media (min-width: 1024px) { .hero-content { padding: 11rem 2rem 6rem; } }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: flex-end;
+  }
+  @media (min-width: 1024px) { .hero-grid { grid-template-columns: repeat(12, 1fr); } }
+  .hero-text { grid-column: span 1; }
+  @media (min-width: 1024px) { .hero-text { grid-column: span 7; } }
+  .hero-eyebrow {
+    color: var(--brand-orange);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    margin-bottom: 1.25rem;
+  }
+  .hero-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.25rem, 8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    min-height: 1.1em;
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 2.5rem;
+    max-width: 36rem;
+    line-height: 1.6;
+    border-left: 4px solid var(--brand-orange);
+    padding-left: 1.25rem;
+  }
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) { .hero-buttons { flex-direction: row; } }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    padding: 0 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.375rem;
+    transition: all 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--brand-red);
+    color: #fff;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+  }
+  .btn-primary:hover { background: var(--brand-red-dark); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(4px);
+    color: #fff;
+  }
+  .btn-outline:hover { background: #fff; color: var(--stone-900); }
+  .hero-video { grid-column: span 1; }
+  @media (min-width: 1024px) { .hero-video { grid-column: span 5; } }
+  .hero-video-wrapper {
+    position: relative;
+    max-width: 24rem;
+    margin: 0 auto;
+  }
+  @media (min-width: 1024px) { .hero-video-wrapper { margin-left: auto; } }
+  .hero-video-glow {
+    position: absolute;
+    inset: -0.5rem;
+    border-radius: 0.75rem;
+    background: rgba(255,255,255,0.1);
+    filter: blur(4px);
+  }
+  .hero-video-card {
+    position: relative;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+  }
+  .hero-video-card video {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    background: var(--stone-900);
+  }
+  .hero-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(12,10,9,0.85), rgba(12,10,9,0.2), transparent);
+    pointer-events: none;
+  }
+  .hero-video-caption {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    pointer-events: none;
+  }
+  .hero-video-caption-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .hero-video-caption-subtitle {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.875rem;
+  }
+</style>
+<section class="hero">
+  <img src="images/campus/campus-nocturno.png" alt="Campus Universidad de la Costa de noche" class="hero-bg">
+  <div class="hero-overlay"></div>
+  <div class="hero-fade"></div>
+  <div class="hero-content">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Rama Estudiantil · Universidad de la Costa</p>
+        <h1 class="hero-title font-display">Innovación, Tecnología, Liderazgo, IEEE CUC</h1>
+        <p class="hero-subtitle">Conectamos ingeniería, innovación y comunidad en el mismo campus donde estudias cada día.</p>
+        <div class="hero-buttons">
+          <a href="membresia.html" class="btn btn-primary">Únete a nosotros</a>
+          <a href="quienes-somos.html" class="btn btn-outline">Conoce más</a>
+        </div>
+      </div>
+      <div class="hero-video">
+        <div class="hero-video-wrapper">
+          <div class="hero-video-glow"></div>
+          <div class="hero-video-card">
+            <video muted loop playsinline preload="metadata" poster="images/campus/entrada-principal.png" aria-label="Entrada Universidad de la Costa">
+              <source src="" type="video/mp4">
+            </video>
+            <div class="hero-video-overlay"></div>
+            <div class="hero-video-caption">
+              <p class="hero-video-caption-title font-display">IEEE CUC</p>
+              <p class="hero-video-caption-subtitle">Ingeniería con propósito en Barranquilla</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
